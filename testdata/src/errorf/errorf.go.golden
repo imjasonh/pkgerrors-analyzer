@@ -1,0 +1,7 @@
+package errorf
+
+import "fmt"
+
+func example() {
+	_ = fmt.Errorf("failed: %d", 42) // want `use fmt.Errorf instead of pkg/errors.Errorf`
+}

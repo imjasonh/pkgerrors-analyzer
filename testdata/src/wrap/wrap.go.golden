@@ -1,0 +1,11 @@
+package wrap
+
+import "fmt"
+
+func example() {
+	var err error
+
+	_ = fmt.Errorf("wrapping: %w", err) // want `use fmt.Errorf with %w instead of pkg/errors.Wrap`
+
+	_ = fmt.Errorf("wrapping %d: %w", 42, err) // want `use fmt.Errorf with %w instead of pkg/errors.Wrapf`
+}

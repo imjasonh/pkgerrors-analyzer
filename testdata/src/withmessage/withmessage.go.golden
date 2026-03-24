@@ -1,0 +1,11 @@
+package withmessage
+
+import "fmt"
+
+func example() {
+	var err error
+
+	_ = fmt.Errorf("context: %w", err) // want `use fmt.Errorf with %w instead of pkg/errors.WithMessage`
+
+	_ = fmt.Errorf("context %d: %w", 42, err) // want `use fmt.Errorf with %w instead of pkg/errors.WithMessagef`
+}

@@ -1,0 +1,14 @@
+package renamed
+
+import (
+	"errors"
+	"fmt"
+)
+
+func example() {
+	var err error
+
+	_ = errors.New("failed") // want `use errors.New instead of pkg/errors.New`
+
+	_ = fmt.Errorf("wrapping: %w", err) // want `use fmt.Errorf with %w instead of pkg/errors.Wrap`
+}

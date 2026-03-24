@@ -1,0 +1,13 @@
+package nonliteral
+
+import "fmt"
+
+func example() {
+	var err error
+	msg := "dynamic message"
+
+	_ = fmt.Errorf("%s: %w", msg, err) // want `use fmt.Errorf with %w instead of pkg/errors.Wrap`
+
+	fmtStr := "dynamic %d"
+	_ = errors.Wrapf(err, fmtStr, 42) // want `use fmt.Errorf with %w instead of pkg/errors.Wrapf`
+}
